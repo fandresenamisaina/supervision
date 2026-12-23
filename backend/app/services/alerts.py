@@ -106,6 +106,21 @@ def apply(db, agent, rule, subject, samples, now):
             queue(db, alert, "resolved")
 
 
+def close_removed(db, agent, rule, now):
+    """Ferme les alertes dont la cible n'est plus dans le dernier rapport."""
+    kind = "tcp" if rule.metric == "port_down" else "ping"
+    last = db.query(Metric.collected_at).filter_by(agent_id=agent.id).order_by(
+        Metric.collected_at.desc()).limit(1).scalar()
+    if last is None:
+        return
+    targets = {f"{c.target}:{c.port}" if kind == "tcp" else c.target for c in
+               db.query(Check).filter_by(agent_id=agent.id, kind=kind, collected_at=last)}
+    for state in db.query(AlertState).filter_by(rule_id=rule.id, agent_id=agent.id):
+        if state.active_alert_id and state.subject not in targets:
+            db.get(Alert, state.active_alert_id).resolved_at = now
+            state.active_alert_id = None
+
+
 def evaluate(db, now=None):
     now = now or utcnow()
     rules = db.query(AlertRule).filter_by(enabled=True).all()
@@ -123,4 +138,6 @@ def evaluate(db, now=None):
                 depth = max(1, rule.fail_count, rule.recover_count)
                 for subject, samples in series(db, agent, rule, depth).items():
                     apply(db, agent, rule, subject, samples, now)
+                if rule.metric in ("ping_down", "port_down", "latency", "loss"):
+                    close_removed(db, agent, rule, now)
         db.commit()
