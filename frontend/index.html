@@ -1,35 +1,66 @@
 <!doctype html>
 <html lang="fr">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supervision</title>
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supervision</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Formulaire du mode Live (absent de styles.css) */
+    #login:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: end;
+      margin-top: 16px
+    }
+
+    #login input {
+      display: block;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit
+    }
+
+    #banner {
+      margin-top: 12px;
+      color: var(--warn)
+    }
+  </style>
 </head>
+
 <body>
-<header>
-  <h1>Supervision</h1>
-  <p class="mode" id="mode">Mode démo : données simulées</p>
-  <div class="actions">
+  <header>
+    <h1>Supervision</h1>
+    <p class="badge" id="mode">Mode démo : données simulées</p>
     <button id="switch">Passer en mode Live</button>
     <button id="fail">Simuler une panne</button>
     <button id="pause" aria-pressed="false">Mettre en pause</button>
+  </header>
+  <form id="login" hidden>
+    <label>Adresse de l’API <input id="url" type="url" value="http://127.0.0.1:8000" required></label>
+    <label>Clé de lecture <input id="key" type="password" autocomplete="off" required></label>
+    <button>Se connecter</button>
+  </form>
+  <p id="banner" role="alert" hidden></p>
+  <div id="bar"></div>
+  <p id="sum" role="status"></p>
+  <div class="layout">
+    <main id="grid"></main>
+    <aside>
+      <h2>Historique des alertes</h2>
+      <ul id="log"></ul>
+    </aside>
   </div>
-</header>
-<form id="login" hidden>
-  <label>Adresse de l’API <input id="url" type="url" value="http://127.0.0.1:8000" required></label>
-  <label>Clé de lecture <input id="key" type="password" autocomplete="off" required></label>
-  <button>Se connecter</button>
-</form>
-<p id="banner" class="state warn" role="alert" hidden></p>
-<p id="summary" role="status"></p>
-<main id="machines"></main>
-<section>
-  <h2>Historique des alertes</h2>
-  <ul id="alerts"></ul>
-</section>
-<script src="js/demo.js"></script>
-<script src="js/api.js"></script>
-<script src="js/app.js"></script>
+  <div id="toast" role="status"></div>
+  <script src="js/demo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
 </body>
+
 </html>

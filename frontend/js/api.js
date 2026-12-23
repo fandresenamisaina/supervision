@@ -30,19 +30,23 @@ const Api = (() => {
     const machines = await Promise.all(overview.agents.map(async (a) => {
       const past = await get(`/agents/${a.id}/metrics?range=1h`);
       const m = a.metrics, stale = a.state !== "ok";
-      const level = stale ? "warn" : a.active_alerts ? "bad" : "ok";
+      const level = stale ? "mute" : a.active_alerts ? "bad" : "";
       const status = {
-        stale: `▲ Données anciennes (${a.age_s} s)`, never: "▲ Aucune donnée reçue",
+        stale: "▲ Données anciennes", never: "▲ Aucune donnée",
         disabled: "▲ Désactivée",
         ok: a.active_alerts ? `✖ ${a.active_alerts} alerte(s)` : "✔ Normal" }[a.state];
+      const pings = a.checks.filter((c) => c.kind === "ping");
+      const times = pings.map((c) => c.latency_ms).filter((v) => v != null);
       return {
-        name: a.name, level, status,
+        name: a.name, level, status, info: a.os || "",
         cpu: m?.cpu_pct, ram: m?.ram_pct,
         disk: m?.disks.length ? Math.max(...m.disks.map((d) => d.pct)) : null,
+        latency: times.length ? times.reduce((x, y) => x + y, 0) / times.length : null,
+        loss: pings.length ? Math.max(...pings.map((c) => c.loss_pct ?? 0)) : null,
+        age: a.age_s == null ? "?" : a.age_s + " s",
         history: past.points.map((p) => [p.cpu, p.ram]),
-        lines: a.checks.map((c) => c.kind === "ping"
-          ? `Ping ${c.target} : ${c.success ? "✔ " + Math.round(c.latency_ms) + " ms" : "✖ sans réponse"}, pertes ${c.loss_pct} %`
-          : `Port ${c.target}:${c.port} : ${c.success ? "✔ ouvert" : "✖ fermé"}`)
+        ports: a.checks.map((c) => ({ ok: c.success,
+          label: c.kind === "ping" ? `Ping ${c.target}` : `${c.target}:${c.port}` }))
       };
     }));
     const alerts = history.alerts.map((a) => ({ title: a.message,
