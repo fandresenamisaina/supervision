@@ -1,0 +1,306 @@
+/* ===== Fond animé et titre ===== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle at 20% 30%, #5fd0b02b, transparent 40%),
+        radial-gradient(circle at 80% 20%, #7c6cff30, transparent 40%),
+        radial-gradient(circle at 60% 85%, #ff7a7022, transparent 40%);
+    animation: aurora 18s ease-in-out infinite alternate
+}
+
+@keyframes aurora {
+    to {
+        transform: translate(6%, -5%) rotate(8deg) scale(1.1)
+    }
+}
+
+h1 {
+    background: linear-gradient(90deg, #5fd0b0, #7c6cff, #ff7ac8, #5fd0b0);
+    background-size: 300%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: flow 6s linear infinite;
+    cursor: pointer;
+    user-select: none
+}
+
+@keyframes flow {
+    to {
+        background-position: 300%
+    }
+}
+
+/* ===== Boutons et champs ===== */
+button {
+    position: relative;
+    overflow: hidden;
+    border-radius: 999px;
+    transition: translate .2s, box-shadow .2s, border-color .2s
+}
+
+button:hover {
+    translate: 0 -3px;
+    border-color: var(--ok);
+    box-shadow: 0 8px 20px #5fd0b055
+}
+
+button:active {
+    translate: 0 1px
+}
+
+.ripple {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    margin: -10px;
+    border-radius: 50%;
+    background: #fff6;
+    pointer-events: none;
+    animation: ripple .6s ease-out forwards
+}
+
+@keyframes ripple {
+    to {
+        scale: 14;
+        opacity: 0
+    }
+}
+
+#login input {
+    transition: box-shadow .2s, border-color .2s
+}
+
+#login input:focus {
+    outline: 0;
+    border-color: var(--ok);
+    box-shadow: 0 0 0 4px #5fd0b044
+}
+
+#bar {
+    border-radius: 3px;
+    background: linear-gradient(90deg, #5fd0b0, #7c6cff, #ff7ac8);
+    box-shadow: 0 0 12px #7c6cff
+}
+
+/* ===== Cartes : entrée, inclinaison 3D, projecteur ===== */
+.card {
+    position: relative;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px #0005;
+    background: radial-gradient(260px circle at var(--x, -300px) var(--y, -300px), #ffffff1c, transparent 70%), var(--panel);
+    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .15s, box-shadow .3s, border-color .5s;
+    animation: in .6s backwards
+}
+
+.card:nth-child(2) {
+    animation-delay: .1s
+}
+
+.card:nth-child(3) {
+    animation-delay: .2s
+}
+
+.card:nth-child(4) {
+    animation-delay: .3s
+}
+
+.card:hover {
+    z-index: 2;
+    box-shadow: 0 16px 36px #0009, 0 0 0 1px var(--state), 0 0 26px -6px var(--state)
+}
+
+@keyframes in {
+    from {
+        opacity: 0;
+        translate: 0 30px;
+        scale: .9
+    }
+}
+
+.card.bad {
+    animation: in .6s backwards, shake .5s, alarm 1.4s ease-in-out infinite
+}
+
+@keyframes shake {
+
+    20%,
+    60% {
+        translate: -7px
+    }
+
+    40%,
+    80% {
+        translate: 7px
+    }
+}
+
+@keyframes alarm {
+    50% {
+        box-shadow: 0 0 28px var(--bad)
+    }
+}
+
+.card.res {
+    outline-offset: 3px
+}
+
+.st {
+    transition: scale .2s
+}
+
+.card:hover .st {
+    scale: 1.1
+}
+
+/* ===== Jauges, chiffres, courbes, ports ===== */
+.m i {
+    height: 8px;
+    border-radius: 8px
+}
+
+.m b {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: width .8s cubic-bezier(.3, 1.6, .5, 1);
+    background: linear-gradient(90deg, #5fd0b0, #7c6cff)
+}
+
+.card.bad .m b {
+    background: linear-gradient(90deg, #f2b84b, #ff7a70)
+}
+
+.m b::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    translate: -100%;
+    background: linear-gradient(90deg, transparent, #fff8, transparent);
+    animation: shine 2.2s infinite
+}
+
+@keyframes shine {
+    to {
+        translate: 100%
+    }
+}
+
+.net>div {
+    padding: 4px 6px;
+    border-radius: 8px;
+    transition: background .2s, scale .2s
+}
+
+.net>div:hover {
+    scale: 1.12;
+    background: #ffffff12
+}
+
+polyline {
+    filter: drop-shadow(0 0 4px var(--state));
+    transition: stroke-width .2s
+}
+
+.card:hover polyline {
+    stroke-width: 3.5
+}
+
+.ports span {
+    border-radius: 999px;
+    transition: translate .2s, background .2s, rotate .2s
+}
+
+.ports span:hover {
+    translate: 0 -3px;
+    rotate: -3deg;
+    background: #5fd0b033
+}
+
+.ports .x {
+    animation: blink 1s ease-in-out infinite
+}
+
+@keyframes blink {
+    50% {
+        background: #ff7a7044
+    }
+}
+
+/* ===== Historique et notification ===== */
+#log li {
+    border-radius: 12px;
+    transition: translate .25s, box-shadow .25s;
+    animation: slide .5s backwards
+}
+
+#log li:hover {
+    translate: 8px;
+    box-shadow: -6px 6px 20px #0007
+}
+
+@keyframes slide {
+    from {
+        opacity: 0;
+        translate: 40px
+    }
+}
+
+#toast {
+    z-index: 10;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px #000a;
+    translate: 120%;
+    transition: .5s cubic-bezier(.3, 1.7, .5, 1)
+}
+
+#toast.on {
+    translate: 0
+}
+
+/* ===== Surprises ===== */
+.confetti {
+    position: fixed;
+    z-index: 20;
+    width: 8px;
+    height: 12px;
+    pointer-events: none
+}
+
+body.party {
+    animation: party 2s linear infinite
+}
+
+body.party .card {
+    animation: dance .6s ease-in-out infinite alternate
+}
+
+@keyframes party {
+    to {
+        filter: hue-rotate(360deg)
+    }
+}
+
+@keyframes dance {
+    from {
+        rotate: -2deg
+    }
+
+    to {
+        rotate: 2deg;
+        translate: 0 -8px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important
+    }
+}

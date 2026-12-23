@@ -56,7 +56,7 @@ function render({ machines, alerts }) {
   }
   known = next;
 
-  $("grid").innerHTML = machines.map(card).join("") || "<p>Aucune machine enregistrée.</p>";
+    Fx.paint($("grid"), machines.map(card).join("") || "<p>Aucune machine enregistrée.</p>");
   const open = alerts.filter((a) => !a.end).length;
   $("sum").textContent = open ? `▲ ${open} alerte(s) en cours` : "✔ Aucune alerte en cours";
   $("sum").className = open ? "bad" : "res";
