@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervision</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <h1>Supervision</h1>
+  <p class="mode">Mode démo : données simulées</p>
+  <div class="actions">
+    <button id="fail">Simuler une panne</button>
+    <button id="pause" aria-pressed="false">Mettre en pause</button>
+  </div>
+</header>
+<p id="summary" role="status"></p>
+<main id="machines"></main>
+<section>
+  <h2>Historique des alertes</h2>
+  <ul id="alerts"></ul>
+</section>
+<script src="js/demo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
