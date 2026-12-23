@@ -60,10 +60,10 @@ function render({ machines, alerts }) {
   const open = alerts.filter((a) => !a.end).length;
   $("sum").textContent = open ? `▲ ${open} alerte(s) en cours` : "✔ Aucune alerte en cours";
   $("sum").className = open ? "bad" : "res";
-  $("log").innerHTML = alerts.map((a) => `<li class="${a.end ? "" : "bad"}">
+    Fx.paint($("log"), alerts.map((a) => `<li class="${a.end ? "" : "bad"}">
     <strong>${a.end ? "✔ Résolue" : "✖ En cours"}</strong><p>${esc(a.title)}</p>
     <time>Début ${time(a.start)}${a.end ? ", fin " + time(a.end) : ""}</time></li>`).join("")
-    || "<li>Aucune alerte.</li>";
+    || "<li>Aucune alerte.</li>");
 }
 
 // Barre de progression jusqu'au prochain rafraîchissement
