@@ -1,0 +1,7 @@
+# Seules ces cibles sont testees
+interval_s = 30
+ping = ["127.0.0.1", "1.1.1.1"]
+
+[[tcp]]
+host = "127.0.0.1"
+ports = [22, 80, 445]
